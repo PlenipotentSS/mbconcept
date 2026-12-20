@@ -1,0 +1,55 @@
+:root {
+  --sage: #4E5A48;
+  --sage-dark: #3d4739;
+  --clay: #9C6B4A;
+  --paper: #F4F1EA;
+  --ink: #23261f;
+  --bar-h: 56px;
+  --head: "Bricolage Grotesque", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: var(--paper); color: var(--ink); font-family: var(--head); }
+[hidden] { display: none !important; }
+.mono { font-family: var(--mono); }
+
+/* Gate */
+.gate { position: fixed; inset: 0; display: grid; place-items: center; background: var(--sage); padding: 16px; }
+.gate-card { width: min(360px, 100%); background: var(--paper); border-radius: 14px; padding: 28px 24px; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 10px 40px rgba(0,0,0,.25); }
+.gate-title { margin: 0 0 8px; font-size: 24px; font-weight: 700; }
+.gate-card label { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: #5b5f55; }
+.gate-card input[type=password] { font: 16px var(--mono); padding: 12px; min-height: 44px; border: 1px solid #c9c4b6; border-radius: 8px; background: #fff; }
+.gate-card .remember { display: flex; align-items: center; gap: 8px; text-transform: none; letter-spacing: 0; font-size: 13px; }
+.gate-card button { min-height: 44px; border: 0; border-radius: 8px; background: var(--sage); color: #fff; font: 600 16px var(--head); cursor: pointer; }
+.gate-card button:disabled { opacity: .6; cursor: progress; }
+.gate-msg { min-height: 1.2em; margin: 0; font-size: 13px; color: #a33; }
+
+/* Header */
+.bar { position: fixed; top: 0; left: 0; right: 0; height: var(--bar-h); background: var(--sage); color: #fff; display: flex; align-items: center; justify-content: space-between; padding: 0 16px; gap: 12px; z-index: 5; }
+.brand { font-size: 18px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.brand .b1 { color: var(--clay); }
+.brand .dash { opacity: .7; font-weight: 500; }
+.addr { font-size: 12px; opacity: .85; white-space: nowrap; }
+@media (max-width: 600px) { .addr { display: none; } .brand { font-size: 16px; } }
+
+/* Stage */
+.stage { position: fixed; top: var(--bar-h); left: 0; right: 0; bottom: 0; }
+#viewerCanvas { display: block; width: 100%; height: 100%; outline: none; touch-action: none; background: #CCE4FC; opacity: 0; transition: opacity .6s ease; }
+#viewerCanvas.ready { opacity: 1; }
+
+.controls { position: absolute; bottom: calc(34px + env(safe-area-inset-bottom)); left: 12px; right: 12px; justify-content: center; display: flex; flex-wrap: wrap; gap: 8px; pointer-events: none; z-index: 3; }
+.seg { display: inline-flex; background: rgba(255,255,255,.92); border-radius: 10px; padding: 3px; box-shadow: 0 2px 10px rgba(0,0,0,.15); pointer-events: auto; }
+.seg button { min-height: 44px; padding: 0 14px; border: 0; background: transparent; border-radius: 8px; font: 500 14px var(--head); color: var(--ink); cursor: pointer; white-space: nowrap; }
+.seg button.on { background: var(--sage); color: #fff; }
+@media (max-width: 480px) { .seg button { padding: 0 10px; font-size: 13px; } }
+
+.loader { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; background: var(--paper); transition: opacity .5s ease; z-index: 2; }
+.loader.done { opacity: 0; pointer-events: none; }
+.loader-label { font-size: 12px; color: #5b5f55; }
+.track { width: min(320px, 70vw); height: 6px; border-radius: 3px; background: #ddd8cc; overflow: hidden; }
+.fill { height: 100%; width: 0; background: var(--clay); transition: width .2s linear; }
+
+.nogl { position: absolute; inset: 0; display: grid; place-items: center; background: var(--paper); z-index: 4; font-size: 18px; text-align: center; padding: 24px; }
+
+.foot { position: absolute; bottom: 0; left: 0; right: 0; padding: 6px 12px calc(6px + env(safe-area-inset-bottom)); font-size: 11px; color: #3d4739; background: rgba(244,241,234,.75); text-align: center; z-index: 3; pointer-events: auto; }
+.foot a { color: inherit; }

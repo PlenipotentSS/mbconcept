@@ -1,0 +1,7 @@
+# Never publish the plaintext model, the spec, or the password.
+*.sh3d
+concept.md
+SPEC.md
+.password
+meta.private.json
+.DS_Store
