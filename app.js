@@ -10,8 +10,8 @@
   // Design options, shown as the toggle in the header. The first is the default.
   // Bump `rev` whenever that option's d/<id>.bin changes, so browsers don't keep a cached copy.
   var OPTIONS = [
-    { id: "v5", label: "v5", rev: "1" },
-    { id: "v6", label: "v6 (alternate)", rev: "1" }
+    { id: "v6", label: "v6 · decided", rev: "1" },
+    { id: "v5", label: "v5 · past", rev: "1" }
   ];
   var ITERATIONS = 600000;            // keep in step with tools/encrypt.mjs
   var STORE_KEY = "mbv.k";

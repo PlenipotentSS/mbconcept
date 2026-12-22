@@ -3,7 +3,7 @@
 Static page that shows a Sweet Home 3D model behind a password, published to GitHub Pages by
 `.github/workflows/pages.yml` on every push to `main`.
 
-The page shows several design options (toggle at the top; `?option=v6` links straight to one).
+The page shows several design options (toggle at the top; `?option=v5` links straight to one).
 The models are never committed in plain form. Each `d/<option>.bin` is a model encrypted with AES-256-GCM
 (key from PBKDF2-SHA256, 600k rounds); the page decrypts it in the browser after the password is entered.
 This is obfuscation-grade privacy for a public repo, not an access-control system: anyone with the
