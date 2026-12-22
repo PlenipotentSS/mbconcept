@@ -1,7 +1,7 @@
 #!/usr/bin/env node
-// Encrypts the model (and the page's identifying text) into d/p.bin.
+// Encrypts one design option's model (and the page's identifying text) into d/<option>.bin.
 //
-//   node tools/encrypt.mjs <model.sh3d> [meta.json]
+//   node tools/encrypt.mjs <model.sh3d> <option> [meta.json]     e.g. option = v6
 //
 // The password is read from the PASSWORD env var, or from .password (gitignored).
 // Output layout: salt(16) | iv(12) | AES-256-GCM ciphertext.
@@ -16,9 +16,9 @@ import { fileURLToPath } from "node:url";
 const ITERATIONS = 600000;
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 
-const [modelPath, metaPath] = process.argv.slice(2);
-if (!modelPath) {
-  console.error("usage: node tools/encrypt.mjs <model.sh3d> [meta.json]");
+const [modelPath, option, metaPath] = process.argv.slice(2);
+if (!modelPath || !/^[a-z0-9-]+$/i.test(option || "")) {
+  console.error("usage: node tools/encrypt.mjs <model.sh3d> <option> [meta.json]");
   process.exit(1);
 }
 
@@ -48,7 +48,7 @@ const key = await crypto.subtle.deriveKey(
   baseKey, { name: "AES-GCM", length: 256 }, false, ["encrypt"]);
 const ct = new Uint8Array(await crypto.subtle.encrypt({ name: "AES-GCM", iv }, key, plain));
 
-const out = join(root, "d", "p.bin");
+const out = join(root, "d", option + ".bin");
 mkdirSync(dirname(out), { recursive: true });
 writeFileSync(out, Buffer.concat([salt, iv, ct]));
-console.log(`Wrote ${out} (${(ct.length / 1048576).toFixed(2)} MB). Now bump MODEL_VERSION in app.js.`);
+console.log(`Wrote ${out} (${(ct.length / 1048576).toFixed(2)} MB). Now bump that option's rev in app.js (or add it to OPTIONS).`);
